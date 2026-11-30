@@ -9,12 +9,7 @@ use crate::{
 };
 
 #[async_trait]
-#[allow(dead_code)]
 pub(crate) trait OpenExchangeRatesDatasource: Send + Sync {
-    /// Get the latest exchange rates available.
-    /// https://docs.openexchangerates.org/reference/latest-json
-    async fn latest(&self) -> Result<OpenExchangeRatesModel, ServerError>;
-
     /// Get historical exchange rates for any date available from the Open
     /// Exchange Rates API, currently going back to 1st January 1999.
     /// https://docs.openexchangerates.org/reference/historical-json
@@ -27,11 +22,6 @@ pub(crate) struct OpenExchangeRatesDatasourceImpl {
 
 #[async_trait]
 impl OpenExchangeRatesDatasource for OpenExchangeRatesDatasourceImpl {
-    async fn latest(&self) -> Result<OpenExchangeRatesModel, ServerError> {
-        let url = "https://openexchangerates.org/api/latest.json";
-        self.callout(url, "Latest").await
-    }
-
     async fn historical(&self, date: NaiveDate) -> Result<OpenExchangeRatesModel, ServerError> {
         let url = format!(
             "https://openexchangerates.org/api/historical/{}.json",
