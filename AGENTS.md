@@ -1,15 +1,15 @@
 # fractic-currency-conversion
 
-Currency conversion and historical exchange rates (openexchangerates.org
-today, provider-agnostic by design): `CurrencyConversionUtil` over an
-`FxRepository` with cached and HTTP datasources, `RateTable` entity,
-`CurrencyConversionCtxView`. Library layout: `src/impl/mod.rs` gates
-`impl/domain/{entities,repositories}` and
-`impl/data/{datasources,models,repositories}` (all `pub(crate)`),
-`impl/exports` is what consumers see, plus `context.rs`, `errors.rs`,
-`util.rs` (the public façade).
+Currency conversion at the exchange rates of a date (openexchangerates.org
+today, provider-agnostic by design): `FxUtil` over an `FxRepository` with a
+file-cache datasource and an HTTP datasource, the `RateTable` entity,
+`CurrencyConversionCtxView`.
 
-- A new provider is a new `data/datasources/<provider>_datasource.rs`
-  (trait + Impl) with its `data/models/<provider>_model.rs`, wired in
+- `src/hdr/mod.rs` is the public interface: it names every export, and
+  clients import them from the crate root. `README.md` is also the rustdoc
+  front page, so `cargo test` compiles its examples.
+- A new provider is a new
+  `src/impl/data/datasources/<provider>_datasource.rs` (trait + Impl) with
+  its `src/impl/data/models/<provider>_model.rs`, wired in
   `fx_repository_impl.rs`; the domain and `util.rs` stay unchanged. Only
-  domain types leave the crate, through `impl/exports`.
+  domain types leave the crate.

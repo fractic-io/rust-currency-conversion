@@ -1,12 +1,19 @@
 [package]
 name = "fractic-currency-conversion"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
+description = "Currency conversion at the exchange rates of a given date, from the Open Exchange Rates API."
+license = "MIT"
+repository = "https://github.com/fractic-io/rust-currency-conversion"
+readme = "README.md"
+keywords = ["currency", "exchange-rates", "finance"]
+categories = ["api-bindings", "finance"]
+exclude = ["/AGENTS.md", "/CLAUDE.md", "/_"]
 
 [dependencies]
-fractic-context = { git = "https://github.com/fractic-io/rust-context.git" }
-fractic-core = { git = "https://github.com/fractic-io/rust-core.git" }
-fractic-server-error = { git = "https://github.com/fractic-io/rust-server-error.git" }
+fractic-context = { version = "2.1.0", git = "https://github.com/fractic-io/rust-context.git" }
+fractic-core = { version = "0.2.0", git = "https://github.com/fractic-io/rust-core.git" }
+fractic-server-error = { version = "0.6.0", git = "https://github.com/fractic-io/rust-server-error.git" }
 chrono = { version = "^0.4.40", features = ["serde"] }
 serde = "^1.0.218"
 serde_derive = "^1.0.218"
@@ -15,6 +22,9 @@ serde_json = "^1.0.140"
 async-trait = "^0.1.88"
 reqwest = { version = "^0.13.4", features = ["rustls", "json", "query"] }
 tokio = { version = "^1.43.0", features = ["fs"] }
+
+[dev-dependencies]
+fractic-aws-secrets = { version = "0.2.0", git = "https://github.com/fractic-io/rust-aws-secrets.git" }
 
 [lints.clippy]
 # Constructing an error reports it, so a fallback must be built only when it is taken.

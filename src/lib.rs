@@ -1,10 +1,13 @@
+#![doc = include_str!("../README.md")]
+
 mod r#impl;
 pub(crate) use r#impl::data;
 pub(crate) use r#impl::domain;
-pub use r#impl::exports::*;
+pub(crate) use r#impl::exports::*;
 
 mod context;
 mod errors;
-pub mod util;
+mod util;
 
-pub use context::CurrencyConversionCtxView;
+mod hdr;
+pub use hdr::*;
