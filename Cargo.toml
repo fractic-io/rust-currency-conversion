@@ -2,12 +2,13 @@
 name = "fractic-currency-conversion"
 version = "0.2.0-beta.1"
 edition = "2021"
-description = "Currency conversion at current and historical exchange rates, from the Open Exchange Rates API."
+description = "Currency conversion at the exchange rates of a given date, from the Open Exchange Rates API."
 license = "MIT"
 repository = "https://github.com/fractic-io/rust-currency-conversion"
 readme = "README.md"
 keywords = ["currency", "exchange-rates", "finance"]
 categories = ["api-bindings", "finance"]
+exclude = ["/AGENTS.md", "/CLAUDE.md", "/_"]
 
 [dependencies]
 fractic-context = { version = "2.1.0-beta.1", git = "https://github.com/fractic-io/rust-context.git" }
