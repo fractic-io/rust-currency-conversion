@@ -5,11 +5,9 @@ today, provider-agnostic by design): `FxUtil` over an `FxRepository` with a
 file-cache datasource and an HTTP datasource, the `RateTable` entity,
 `CurrencyConversionCtxView`.
 
-- `src/hdr/mod.rs` is the public interface: it lists every name a client can
-  import, and `lib.rs` re-exports it at the crate root. Code can move behind
-  it freely; a name added, renamed or removed there changes the interface.
-- `README.md` is also the crate's rustdoc front page, and its examples run
-  as doctests.
+- `src/hdr/mod.rs` is the public interface: it names every export, and
+  clients import them from the crate root. `README.md` is also the rustdoc
+  front page, so `cargo test` compiles its examples.
 - A new provider is a new
   `src/impl/data/datasources/<provider>_datasource.rs` (trait + Impl) with
   its `src/impl/data/models/<provider>_model.rs`, wired in
